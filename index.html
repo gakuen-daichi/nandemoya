@@ -126,6 +126,27 @@ overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px;
 .example-card h4{font-size:16px;font-weight:800;margin-bottom:4px}
 .example-card p{font-size:14px;color:var(--muted)}
 .example-card.ex-price{font-weight:800;color:var(--accent-dark);margin-top:6px}
+.example-card .body{padding:16px 18px}
+.example-card .ex-meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.example-card .ex-meta span{
+background:var(--accent-soft);color:var(--accent-dark);
+font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;
+}
+.example-card .ex-meta span.ex-price-chip{background:var(--green-soft);color:var(--green)}
+.ex-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 18px 18px}
+.ex-photo{position:relative;border-radius:10px;overflow:hidden;margin:0}
+.ex-photo img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+.ex-photo figcaption{
+position:absolute;top:8px;left:8px;background:rgba(58,47,40,.8);color:#fff;
+font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;
+}
+.ex-photo.after{grid-column:1/-1}
+.ex-photo.after img{aspect-ratio:16/10}
+.ex-photo.after figcaption{background:var(--green);font-size:13px}
+@media(min-width:640px){
+.ex-photos{grid-template-columns:repeat(3,1fr)}
+.ex-photo.after{grid-column:1/-1}
+}
 
 /* フォーム */
 .form-card{
@@ -290,25 +311,43 @@ footer.foot-logo span{color:var(--accent)}
 <p class="section-sub">実際にご依頼いただいた内容をご紹介します。</p>
 
 <!--
-
-依頼例を追加するときは、下の.example-card のブロックをコピーして
-このコメントの下（.examples-empty の代わり、またはその下）に貼り、
-タイトル・内容・料金・画像パスを書き換えてください。
-
-<article class="example-card">
-<img src="images/example1.jpg" alt="依頼例の写真">
-<div class="body">
-<h4>タイトル（例：家具の移動をお手伝いしました）</h4>
-<p>内容の説明文をここに入れます。</p>
-<p class="ex-price">料金：5,000円</p>
-</div>
-</article>
-
-画像を使わない場合は <img> の行を削除してください。
-依頼例が1件もない間は、下の.examples-empty を表示したままにしてください。
+依頼例を追加するときは、下の .example-card のブロックをコピーして
+既存のカードの下に貼り、タイトル・内容・料金・画像パスを書き換えてください。
+写真が複数ある場合は .ex-photos 内の figure を増減してください。
 -->
 
-<div class="examples-empty">依頼例は順次追加していきます。</div>
+<article class="example-card">
+<div class="body">
+<h4>お部屋掃除</h4>
+<div class="ex-meta">
+<span>作業人数 4名</span>
+<span class="ex-price-chip">料金 80,000円</span>
+</div>
+<p>物でいっぱいになったお部屋の片付け・分別・掃除を行いました。</p>
+</div>
+<div class="ex-photos">
+<figure class="ex-photo">
+<img src="images/room_before1.jpg" alt="お部屋掃除 作業前の写真（散らかった部屋）" loading="lazy">
+<figcaption>作業前</figcaption>
+</figure>
+<figure class="ex-photo">
+<img src="images/room_before2.jpg" alt="お部屋掃除 作業前の写真（ベッド周り）" loading="lazy">
+<figcaption>作業前</figcaption>
+</figure>
+<figure class="ex-photo">
+<img src="images/room_before3.jpg" alt="お部屋掃除 作業前の写真（キッチン周り）" loading="lazy">
+<figcaption>作業前</figcaption>
+</figure>
+<figure class="ex-photo">
+<img src="images/room_work.jpg" alt="お部屋掃除 作業中の写真" loading="lazy">
+<figcaption>作業中</figcaption>
+</figure>
+<figure class="ex-photo after">
+<img src="images/room_after.jpg" alt="お部屋掃除 作業後の写真（片付いた部屋）" loading="lazy">
+<figcaption>作業後</figcaption>
+</figure>
+</div>
+</article>
 </div>
 </section>
 
