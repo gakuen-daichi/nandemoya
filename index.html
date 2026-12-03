@@ -95,6 +95,30 @@ padding:2px 12px;border-radius:999px;white-space:nowrap;
 .pack-card.price small{font-size:13px;color:var(--muted);font-weight:600}
 .pack-note{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
 
+/* 年末大掃除パック */
+.deadline-banner{
+background:var(--accent);color:#fff;text-align:center;
+font-size:14px;font-weight:700;padding:10px 16px;line-height:1.5;
+}
+.deadline-banner small{display:block;font-size:12px;font-weight:600;opacity:.92}
+.clean-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.clean-grid{grid-template-columns:repeat(3,1fr)}}
+.clean-card{
+background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);
+padding:20px 16px;box-shadow:var(--shadow);cursor:pointer;position:relative;
+}
+.clean-card.featured{border-color:var(--accent);background:var(--accent-soft)}
+.clean-card .clean-tag{
+display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+padding:2px 10px;border-radius:999px;margin-bottom:8px;
+}
+.clean-card h3{font-size:16px;font-weight:800;line-height:1.4;margin-bottom:4px}
+.clean-card .clean-desc{font-size:13px;color:var(--muted);margin-bottom:10px}
+.clean-card .clean-price{font-size:22px;font-weight:900;color:var(--accent-dark)}
+.clean-card .clean-price small{font-size:13px;color:var(--muted);font-weight:600}
+.clean-card .clean-time{font-size:13px;font-weight:700;color:var(--muted);margin-top:2px}
+.clean-note{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+
 /* 料金表 */
 .cat{margin-bottom:26px}
 .cat h3{
@@ -209,6 +233,8 @@ footer.foot-logo span{color:var(--accent)}
 </div>
 </header>
 
+<div class="deadline-banner">🎄 12月は混みます。早めの予約がおすすめです<small>年末大掃除パックは12月20日（日）まで受付中</small></div>
+
 <!-- ヒーロー -->
 <div class="hero">
 <div class="wrap">
@@ -247,6 +273,36 @@ footer.foot-logo span{color:var(--accent)}
 </div>
 </div>
 <p class="pack-note">パックの料金行をタップすると、そのまま依頼フォームに進めます。</p>
+</div>
+</section>
+
+<!-- 年末大掃除パック -->
+<section id="cleaning">
+<div class="wrap">
+<h2 class="section-title">年末大掃除パック</h2>
+<p class="section-sub">12月限定の定額パックです。受付は12月20日（日）まで。対応エリア：大阪市・堺市・神戸市など（大阪府・兵庫県）。</p>
+<div class="clean-grid">
+<div class="clean-card featured" data-menu="年末大掃除パック 部屋全体3時間">
+<span class="clean-tag">一番人気</span>
+<h3>部屋全体の掃除・片付け</h3>
+<p class="clean-desc">お部屋全体の掃除と片付けをまとめておまかせ。</p>
+<div class="clean-price">11,000<small>円〜15,000円</small></div>
+<div class="clean-time">作業時間 3時間</div>
+</div>
+<div class="clean-card" data-menu="年末大掃除パック 水回り3点セット">
+<h3>水回り3点セット</h3>
+<p class="clean-desc">キッチン・浴室・トイレの水回りをまとめてきれいに。</p>
+<div class="clean-price">30,000<small>円〜40,000円</small></div>
+<div class="clean-time">キッチン＋浴室＋トイレ</div>
+</div>
+<div class="clean-card" data-menu="年末大掃除パック 換気扇＋浴室セット">
+<h3>換気扇＋浴室セット</h3>
+<p class="clean-desc">油汚れの換気扇と浴室をセットでお掃除。</p>
+<div class="clean-price">25,000<small>円〜</small></div>
+<div class="clean-time">換気扇＋浴室</div>
+</div>
+</div>
+<p class="clean-note">カードをタップすると、そのまま依頼フォームに進めます。料金は目安です。内容により変動します。</p>
 </div>
 </section>
 
@@ -370,6 +426,11 @@ footer.foot-logo span{color:var(--accent)}
 <label for="menu">依頼内容（メニュー）<span class="req">必須</span></label>
 <select id="menu" required>
 <option value="">選択してください</option>
+<optgroup label="年末大掃除パック（12月20日まで）">
+<option value="年末大掃除パック 部屋全体3時間">年末大掃除パック 部屋全体3時間（11,000円〜15,000円）</option>
+<option value="年末大掃除パック 水回り3点セット">年末大掃除パック 水回り3点セット（30,000円〜40,000円）</option>
+<option value="年末大掃除パック 換気扇＋浴室セット">年末大掃除パック 換気扇＋浴室セット（25,000円〜）</option>
+</optgroup>
 <optgroup label="お助けパック">
 <option value="お助けパック 1時間">お助けパック 1時間（5,000円）</option>
 <option value="お助けパック 2時間">お助けパック 2時間（9,000円）</option>
@@ -493,6 +554,12 @@ for (var j = 0; j < packCards.length; j++){
 packCards[idx].style.cursor = 'pointer';
 packCards[idx].addEventListener('click', function(){ selectMenu(packValues[idx]);});
 })(j);
+}
+
+// 年末大掃除パックのカードもタップで選択できるようにする
+var cleanCards = document.querySelectorAll('.clean-card');
+for (var k = 0; k < cleanCards.length; k++){
+cleanCards[k].addEventListener('click', function(){ selectMenu(this.getAttribute('data-menu')); });
 }
 
 // フォーム送信：mailto でメールアプリを開き、入力内容を本文に整形
