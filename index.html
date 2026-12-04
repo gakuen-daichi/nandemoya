@@ -180,6 +180,21 @@ font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;
 .ex-photo.after{grid-column:1/-1}
 }
 
+/* 依頼例カルーセル（横へ自動スライド） */
+.ex-carousel{
+overflow:hidden;padding:6px 2px 10px;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);
+mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);
+}
+.ex-track{display:flex;gap:16px;width:max-content;animation:exslide 55s linear infinite}
+.ex-carousel:hover .ex-track,.ex-carousel:active .ex-track{animation-play-state:paused}
+.ex-track .example-card{flex:0 0 302px;margin-bottom:0}
+@keyframes exslide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){
+.ex-track{animation:none}
+.ex-carousel{overflow-x:auto}
+}
+
 /* フォーム */
 .form-card{
 background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
@@ -376,9 +391,13 @@ footer.foot-logo span{color:var(--accent)}
 
 <!--
 依頼例を追加するときは、下の .example-card のブロックをコピーして
-既存のカードの下に貼り、タイトル・内容・料金・画像パスを書き換えてください。
+.ex-track 内の既存のカードの下に貼り、タイトル・内容・料金・画像パスを書き換えてください。
 写真が複数ある場合は .ex-photos 内の figure を増減してください。
+カードは横に自動でスライドします（スクリプトがトラックを複製してループさせます）。
 -->
+
+<div class="ex-carousel">
+<div class="ex-track" id="exTrack">
 
 <article class="example-card">
 <div class="body">
@@ -412,6 +431,71 @@ footer.foot-logo span{color:var(--accent)}
 </figure>
 </div>
 </article>
+
+<article class="example-card">
+<div class="body">
+<h4>家具組み立て</h4>
+<div class="ex-meta">
+<span class="ex-price-chip">料金 3,000円＋交通費</span>
+</div>
+<p>ネット通販で購入した大型のクローゼットの組み立てを行いました。</p>
+</div>
+</article>
+
+<article class="example-card">
+<div class="body">
+<h4>空き家清掃</h4>
+<div class="ex-meta">
+<span class="ex-price-chip">料金 15,000円＋交通費</span>
+<span>閲覧注意</span>
+</div>
+<p>残置物はそのままの状態で、床に虫がかなり湧いていたお部屋。床を中心にきれいに清掃しました。</p>
+</div>
+<div class="ex-photos">
+<figure class="ex-photo">
+<img src="images/akiya_before.jpg" alt="空き家清掃 作業前の写真（ゴミと虫で汚れた床）" loading="lazy">
+<figcaption>作業前</figcaption>
+</figure>
+<figure class="ex-photo after">
+<img src="images/akiya_after.jpg" alt="空き家清掃 作業後の写真（きれいになった床）" loading="lazy">
+<figcaption>作業後</figcaption>
+</figure>
+</div>
+</article>
+
+<article class="example-card">
+<div class="body">
+<h4>車椅子の運搬</h4>
+<div class="ex-meta">
+<span class="ex-price-chip">料金 3,000円＋交通費</span>
+</div>
+<p>車椅子をなんばから岸和田へ、すぐに届けてほしいというご依頼で運搬しました。</p>
+</div>
+</article>
+
+<article class="example-card">
+<div class="body">
+<h4>家具引き取り運搬代行</h4>
+<div class="ex-meta">
+<span class="ex-price-chip">料金 4,000円＋交通費</span>
+</div>
+<p>ジモティで購入した家具を、購入先まで引き取りに行き、ご自宅までお届けしました。</p>
+</div>
+</article>
+
+<article class="example-card">
+<div class="body">
+<h4>マンション・アパートの定期・巡回清掃</h4>
+<div class="ex-meta">
+<span class="ex-price-chip">1件（小規模）月1回 5,000円</span>
+<span>応相談</span>
+</div>
+<p>マンション・アパートの共用部などを、月1回ペースで定期・巡回清掃します。規模や頻度はご相談ください。</p>
+</div>
+</article>
+
+</div>
+</div>
 </div>
 </section>
 
@@ -606,6 +690,10 @@ var subject = encodeURIComponent('' + menu + '｜' + name + '様');
 var body = encodeURIComponent(lines.join('\n'));
 window.location.href = 'mailto:habagakuen02@gmail.com?subject=' + subject + '&body=' + body;
 });
+
+// 依頼例カルーセル：トラックの中身を複製して、横スライドを無限ループにする
+var exTrack = document.getElementById('exTrack');
+if (exTrack){ exTrack.innerHTML += exTrack.innerHTML; }
 })();
 </script>
 </body>
