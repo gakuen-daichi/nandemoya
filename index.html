@@ -180,19 +180,14 @@ font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;
 .ex-photo.after{grid-column:1/-1}
 }
 
-/* 依頼例カルーセル（横へ自動スライド） */
+/* 依頼例カルーセル（手動で横スライド） */
 .ex-carousel{
-overflow:hidden;padding:6px 2px 10px;
--webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);
-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);
+overflow-x:auto;overflow-y:hidden;padding:6px 2px 12px;
+-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;
+scrollbar-width:thin;
 }
-.ex-track{display:flex;gap:16px;width:max-content;align-items:flex-start;animation:exslide 45s linear infinite}
-.ex-track .example-card{flex:0 0 302px;margin-bottom:0}
-@keyframes exslide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion: reduce){
-.ex-track{animation:none}
-.ex-carousel{overflow-x:auto}
-}
+.ex-track{display:flex;gap:16px;width:max-content;align-items:flex-start;padding:2px}
+.ex-track .example-card{flex:0 0 302px;margin-bottom:0;scroll-snap-align:start}
 
 /* フォーム */
 .form-card{
@@ -386,13 +381,13 @@ footer.foot-logo span{color:var(--accent)}
 <section id="examples">
 <div class="wrap">
 <h2 class="section-title">依頼例</h2>
-<p class="section-sub">実際にご依頼いただいた内容をご紹介します。</p>
+<p class="section-sub">実際にご依頼いただいた内容をご紹介します。（横にスライドできます）</p>
 
 <!--
 依頼例を追加するときは、下の .example-card のブロックをコピーして
 .ex-track 内の既存のカードの下に貼り、タイトル・内容・料金・画像パスを書き換えてください。
 写真が複数ある場合は .ex-photos 内の figure を増減してください。
-カードは横に自動でスライドします（スクリプトがトラックを複製してループさせます）。
+カードは横一列に並び、見る人が指やマウスで横にスライドして見ます。
 -->
 
 <div class="ex-carousel">
@@ -690,9 +685,6 @@ var body = encodeURIComponent(lines.join('\n'));
 window.location.href = 'mailto:habagakuen02@gmail.com?subject=' + subject + '&body=' + body;
 });
 
-// 依頼例カルーセル：トラックの中身を複製して、横スライドを無限ループにする
-var exTrack = document.getElementById('exTrack');
-if (exTrack){ exTrack.innerHTML += exTrack.innerHTML; }
 })();
 </script>
 </body>
