@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gakuen-daichi.github.io/nandemoya/sitemap.xml
